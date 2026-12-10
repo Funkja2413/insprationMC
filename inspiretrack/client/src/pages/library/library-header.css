@@ -1,0 +1,119 @@
+.library-site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas: "brand navigation account";
+  align-items: center;
+  gap: 8px 20px;
+  min-block-size: 48px;
+  padding-inline: clamp(16px, 3vw, 32px);
+  border-block-end: 1px solid var(--library-line);
+  background: white;
+  color: var(--library-ink);
+}
+
+.library-site-brand {
+  grid-area: brand;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+}
+
+.library-site-brand h1 {
+  overflow: hidden;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.library-site-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--library-accent) 12%, white);
+  color: var(--library-accent);
+}
+
+.library-site-header .library-site-nav {
+  grid-area: navigation;
+  gap: 4px;
+  block-size: auto;
+  max-inline-size: 100%;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.library-site-nav .library-site-tab {
+  flex: 0 0 auto;
+  block-size: 32px;
+  gap: 6px;
+  padding-inline: 12px;
+  border-radius: 8px;
+  color: var(--library-sub);
+  font-size: 14px;
+  font-weight: 550;
+  box-shadow: none;
+}
+
+.library-site-nav .library-site-tab:hover {
+  background: color-mix(in srgb, var(--library-line) 65%, white);
+  color: var(--library-ink);
+}
+
+.library-site-nav .library-site-tab[data-state="active"] {
+  background: var(--library-ink);
+  color: white;
+  font-weight: 650;
+  box-shadow: none;
+}
+
+.library-site-account {
+  grid-area: account;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-inline-size: 0;
+}
+
+.library-site-account > :first-child { min-inline-size: 0; }
+
+@media (max-width: 640px) {
+  .library-site-header {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "brand account"
+      "navigation navigation";
+    column-gap: 8px;
+    padding-block: 8px;
+  }
+
+  .library-site-header .library-site-nav {
+    gap: 6px;
+    inline-size: 100%;
+  }
+
+  .library-site-nav .library-site-tab { flex: 1 1 0; }
+}
+
+@media (max-width: 360px) {
+  .library-site-brand { gap: 6px; }
+
+  .library-site-brand h1 { font-size: 16px; }
+
+  .library-site-mark {
+    inline-size: 24px;
+    block-size: 24px;
+  }
+}

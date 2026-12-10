@@ -1,0 +1,95 @@
+.library-directory {
+  position: sticky;
+  inset-block-start: 48px;
+  align-self: start;
+  min-inline-size: 0;
+  max-block-size: calc(100dvh - 48px);
+  padding: 14px 12px 24px;
+  overflow-y: auto;
+  overscroll-behavior-block: contain;
+  scrollbar-width: none;
+}
+
+.library-directory-collections,
+.library-directory-categories {
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.library-directory .library-directory-entry {
+  justify-content: start;
+  min-inline-size: 0;
+  padding-inline: 10px;
+  color: var(--library-ink);
+  text-align: start;
+}
+
+.library-directory .library-directory-collection {
+  min-block-size: 40px;
+  font-weight: 600;
+}
+
+.library-directory .library-directory-category {
+  min-block-size: 34px;
+  padding-inline-start: 14px;
+  font-size: 13px;
+}
+
+.library-directory .library-directory-entry[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--library-accent) 12%, transparent);
+  background-color: color-mix(in srgb, var(--library-accent) 8%, white);
+  color: #2b428d;
+}
+
+.library-directory-label {
+  overflow: hidden;
+  flex: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.library-directory-count {
+  color: var(--library-sub);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.library-directory-categories {
+  margin-block-start: 12px;
+  padding-block-start: 10px;
+  border-block-start: 1px solid var(--library-line);
+}
+
+.library-directory-categories h3 {
+  margin: 0;
+  padding: 0 10px 3px;
+  color: var(--library-sub);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@media (max-width: 767px) {
+  .library-directory {
+    position: static;
+    max-block-size: none;
+    padding: 10px 12px;
+    overflow: visible;
+  }
+
+  .library-directory-collections {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .library-directory .library-directory-collection {
+    min-block-size: 36px;
+    padding-inline: 8px;
+  }
+
+  .library-directory-categories { display: none; }
+}
